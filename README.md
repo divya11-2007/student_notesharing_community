@@ -1,3 +1,4 @@
+
 # Student Notes Sharing Community
 
 A Django + MySQL website for students to upload, find, download, bookmark and review study notes, and discuss academic questions.
@@ -60,3 +61,4 @@ Open http://127.0.0.1:8000/admin/ and sign in with the superuser account.
 - Add malware scanning and stricter file-content inspection before accepting public uploads.
 - This starter uses Django's session authentication and built-in password hashing.
 - Keep database credentials out of GitHub.
+# student_notesharing_community
