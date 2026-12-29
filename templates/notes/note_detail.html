@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}{{ note.title }}{% endblock %}
+{% block content %}<div class="card"><div class="card-body">
+<h2>{{ note.title }}</h2><p>{{ note.description }}</p><p><b>Subject:</b> {{ note.subject }} | <b>Department:</b> {{ note.department }} | <b>Semester:</b> {{ note.semester }}</p>
+<p>Uploaded by {{ note.uploaded_by.username }} · {{ note.created_at|date:"d M Y" }} · {{ note.downloads }} downloads</p>
+<form method="post" action="{% url 'download_note' note.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-success">Download PDF</button></form>
+{% if user.is_authenticated %}<form method="post" action="{% url 'toggle_bookmark' note.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-outline-success">{% if bookmarked %}Remove bookmark{% else %}Bookmark{% endif %}</button></form>{% endif %}
+</div></div>
+<h3 class="h5 mt-4">Reviews {% if average %}(Average: {{ average|floatformat:1 }}/5){% endif %}</h3>
+{% for review in reviews %}<div class="border rounded p-3 mb-2"><b>{{ review.user.username }}</b> · {{ review.rating }}/5<p>{{ review.comment }}</p></div>{% empty %}<p>No reviews yet.</p>{% endfor %}
+{% if user.is_authenticated %}<div class="form-card mt-3"><h4>Write or update your review</h4><form method="post" action="{% url 'add_review' note.pk %}">{% csrf_token %}{{ review_form.as_p }}<button class="btn btn-success">Submit review</button></form></div>{% endif %}
+{% endblock %}

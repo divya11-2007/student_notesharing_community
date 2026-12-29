@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Upload Notes{% endblock %}
+{% block content %}<div class="form-card"><h2>Upload study notes</h2><p class="text-muted">PDF files only, maximum 10 MB.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="btn btn-success">Upload PDF</button></form></div>{% endblock %}

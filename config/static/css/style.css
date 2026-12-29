@@ -1,0 +1,9 @@
+:root { --green: #198754; }
+body { background: #f7faf8; min-height: 100vh; }
+.hero { background: linear-gradient(120deg, #e4f5e9, #f1f8f3); }
+.card, .form-card { border: 1px solid #e4ebe6; border-radius: 14px; box-shadow: 0 3px 14px rgba(20,60,35,.04); }
+.form-card { background: white; max-width: 650px; margin: 20px auto; padding: 28px; }
+.form-card input, .form-card select, .form-card textarea { display:block; width:100%; padding:9px; border:1px solid #ced4da; border-radius:7px; margin:5px 0 12px; }
+.form-card label { font-weight:600; }
+.form-card ul.errorlist { color:#b02a37; }
+footer { margin-top: 50px; }

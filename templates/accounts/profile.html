@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}Profile{% endblock %}
+{% block content %}<div class="form-card"><h2>My Profile</h2><p><b>Username:</b> {{ user.username }}</p><p><b>Name:</b> {{ user.first_name }} {{ user.last_name }}</p><p><b>Email:</b> {{ user.email }}</p><p><b>Department:</b> {{ user.department|default:'Not set' }}</p><p><b>Semester:</b> {{ user.semester|default:'Not set' }}</p></div>{% endblock %}

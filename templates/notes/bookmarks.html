@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}My Bookmarks{% endblock %}
+{% block content %}<h2>My Bookmarks</h2><div class="row g-3">{% for note in notes %}<div class="col-md-4"><div class="card"><div class="card-body"><h5>{{ note.title }}</h5><a href="{% url 'note_detail' note.pk %}">Open note</a></div></div></div>{% empty %}<p>You haven't bookmarked any notes.</p>{% endfor %}</div>{% endblock %}

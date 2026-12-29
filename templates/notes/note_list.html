@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}Notes Library{% endblock %}
+{% block content %}<h2>Notes Library</h2>
+<form method="get" class="row g-2 mb-4">
+<div class="col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="Search title, subject or topic"></div>
+<div class="col-md-3"><select class="form-select" name="department"><option value="">All departments</option>{% for value,label in note_departments %}<option value="{{ value }}">{{ label }}</option>{% endfor %}<option value="CSE">Computer Science</option><option value="IT">Information Technology</option><option value="ECE">Electronics</option><option value="EEE">Electrical</option><option value="MECH">Mechanical</option><option value="CIVIL">Civil</option><option value="OTHER">Other</option></select></div>
+<div class="col-md-2"><input class="form-control" type="number" min="1" max="12" name="semester" value="{{ semester }}" placeholder="Semester"></div>
+<div class="col-md-2"><button class="btn btn-success w-100">Search</button></div></form>
+<div class="row g-3">{% for note in notes %}
+<div class="col-md-4"><div class="card h-100"><div class="card-body">
+<h5>{{ note.title }}</h5><p>{{ note.subject }}</p><small class="text-muted">{{ note.department }} · Semester {{ note.semester }} · {{ note.downloads }} downloads</small><br>
+<a class="btn btn-outline-success mt-3" href="{% url 'note_detail' note.pk %}">View details</a>
+</div></div></div>{% empty %}<p>No matching notes found.</p>{% endfor %}</div>{% endblock %}
